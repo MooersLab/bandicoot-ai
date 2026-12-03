@@ -1,3 +1,7 @@
+![Version](https://img.shields.io/static/v1?label=bandicoot-ai&message=0.2.0&color=brightcolor)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
+
 # bandicoot-ai
 
 AI chatbot and agent panels for [Bandicoot](https://github.com/fraser-lab/bandicoot), the macOS and Linux fork of the model-building program Coot 0.9.
@@ -172,8 +176,30 @@ The tests use a stand-in for Coot, a scripted stand-in for Ollama, and a mock Ba
 
 This is an early release. The tests exercise the code against stand-ins, and the hosted API back ends have not yet been run against the live services. Reports of what works and what does not are welcome.
 
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to submit issues, feature requests, and pull requests. This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Citation
+
+If you use bandicoot-ai in your work, please cite it as described in [CITATION.md](CITATION.md).
+
 ## License
 
 GPL-3.0-or-later, the same license as Bandicoot and Coot. See [LICENSE](LICENSE).
 
 `bandicoot-ai` is an independent add-on and is not part of the Bandicoot project.
+
+## Update table
+
+| Version | Changes                                                      | Date              |
+|:---------|:--------------------------------------------------------------|:-------------------|
+| 0.1.0   | Initiate project. Chatbot, agent, and wiring pages served from inside Bandicoot, with a bridge for Emacs. | 2026 November 20 |
+| 0.2.0   | Released as a standalone add-on with an installer. Added the function-name check, the progress indicator, image attachments, tests, badges, funding, and this update table. | 2026 December 03 |
+
+## Sources of funding
+
+- NIH: R01 CA242845
+- NIH: R01 AI088011
+- NIH: P30 CA225520 (PI: R. Mannel)
+- NIH: P20 GM103640 and P30 GM145423 (PI: A. West)
