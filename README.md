@@ -9,6 +9,10 @@ AI chatbot and agent panels for [Bandicoot](https://github.com/fraser-lab/bandic
 - **Wiring window.** Choose the model behind each panel: a local model through Ollama, Claude Code, or a hosted API (Anthropic, OpenAI, Google Gemini, or any OpenAI-compatible server).
 - **Bridge for other programs.** Emacs and scripts can send Scheme or Python to a running Bandicoot.
 
+![Home page of the Bandicoot AI panels, with tiles for the chatbot, the agent, and the wiring page above a list of the loaded molecules](images/bandicootAI-home.png)
+
+*The home page opens in your browser when Bandicoot starts with `bcoot-ai`. The line at the top right shows how many molecules are loaded and which back end powers each panel.*
+
 An analogy may help. Bandicoot is the workshop, and this add-on installs an intercom in it. You speak into the intercom from the browser, a model at the other end decides which tools to pick up, and every action still happens on the bench in front of you, where you can approve or decline it.
 
 ## Requirements
@@ -76,11 +80,31 @@ Nothing listens on the network unless you start the panels in one of these ways 
 
 Each back end has a **List models** button and a **Test** button on the Wiring page. Settings are stored in `~/.bandicoot-ai/config.json`, readable only by you. API keys are never sent back to the browser.
 
+![Wiring page with the back-end menu open, listing Ollama, Claude Code, the Anthropic, OpenAI, and Google Gemini APIs, and a custom OpenAI-compatible server](images/bandicootAI-wiring.png)
+
+*The top of the Wiring page. The chatbot and the agent can use different back ends. The same card sets the approval rule, the step limit, and the reply timeout of the agent.*
+
 The agent needs a capable model. Small local models often call Coot functions that do not exist. The agent catches those calls before they run, but a stronger model finishes tasks in fewer steps.
+
+## Using the chatbot
+
+Ask a question in plain language, for example "How do I add a nucleotide to the end of a chain from the Python console?" The chatbot answers in text and gives any commands as code blocks. Each Python or Scheme block has a "Run in Bandicoot" button, and the output appears under the block.
+
+![Chatbot window with the Chatbot tab selected, the buttons for attaching an image and taking a snapshot of the Bandicoot view, the message box, the tick box for sending the Bandicoot state, and the Send and New chat buttons](images/bandicootAI-chatbot.png)
+
+*The chatbot window before the first message.*
+
+- **Bandicoot state.** While the "send Bandicoot state" box is ticked, each message carries the list of loaded molecules, the view centre, and the active residue, so the chatbot can refer to your session.
+- **Images.** Attach or paste screenshots in the same way as in the agent window.
+- **Nothing runs by itself.** The chatbot only suggests commands. A command runs when you press its button.
 
 ## Using the agent
 
 Type a task, for example "List the chains in molecule 0 and go to the first residue of chain B." The agent replies with a block of Python, the block runs inside Bandicoot, and the output goes back to the model. This repeats until the task is done.
+
+![Agent window with the status banner reading Idle, the buttons for attaching an image and taking a snapshot of the Bandicoot view, the message box, and the approvals selector](images/bandicootAI-agent.png)
+
+*The agent window before a task. The banner above the message box reports whether the agent is idle, working, waiting for approval, or finished.*
 
 - **Approvals.** By default, commands that only read or change the view run at once. Everything else, including refinement, mutation, deletion, and saving, waits for you to press "Approve and run". The selector under the message box changes this to "ask before every command" or "off".
 - **Progress.** The Bandicoot status bar, a banner in the agent window, and the browser tab title all show whether the agent is still working.
