@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent - Bandicoot AI</title>
+<link rel="stylesheet" href="/static/common.css">
+</head>
+<body>
+<header>
+  <h1>Bandicoot AI</h1>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/chat">Chatbot</a>
+    <a href="/agent" class="here">Agent</a>
+    <a href="/wiring">Wiring</a>
+  </nav>
+  <span class="status"></span>
+</header>
+<main><div class="wrap" id="log">
+  <div class="msg info">Describe a task, for example: list the residues of chain A with poor density fit and go to the worst one.</div>
+</div></main>
+<div id="activity" class="activity idle"><div class="wrap">
+  <span class="dot"></span><span id="activity-text">Idle. No task is running.</span>
+</div></div>
+<footer>
+<div class="wrap">
+  <div class="attach">
+    <div id="tray" class="tray"></div>
+    <div class="row">
+      <button id="attach" class="small" type="button">Attach image</button>
+      <button id="snapshot" class="small" type="button">Snapshot of Bandicoot view</button>
+      <span class="note">or paste a screenshot into the message box</span>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <textarea id="input" rows="2" placeholder="Task or reply for the agent (Enter sends, Shift-Enter adds a line)"></textarea>
+  <div>
+    <label class="check">Approvals
+      <select id="approvals">
+        <option value="edits">ask before changes</option>
+        <option value="all">ask before every command</option>
+        <option value="none">off: run everything</option>
+      </select></label>
+    <div class="row"><button id="send" class="primary">Send</button><button id="stop" disabled>Stop</button><button id="clear">New task</button></div>
+  </div>
+</div></footer>
+<script src="/static/common.js"></script>
+<script src="/static/agent.js"></script>
+</body></html>

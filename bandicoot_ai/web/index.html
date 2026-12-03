@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home - Bandicoot AI</title>
+<link rel="stylesheet" href="/static/common.css">
+</head>
+<body>
+<header>
+  <h1>Bandicoot AI</h1>
+  <nav>
+    <a href="/" class="here">Home</a>
+    <a href="/chat">Chatbot</a>
+    <a href="/agent">Agent</a>
+    <a href="/wiring">Wiring</a>
+  </nav>
+  <span class="status"></span>
+</header>
+<main><div class="wrap">
+  <div class="tiles">
+    <a href="/chat"><div class="card"><h2>Chatbot</h2>
+      <p class="note">Ask questions about model building and Coot scripting. Suggested commands run with one click.</p></div></a>
+    <a href="/agent"><div class="card"><h2>Agent</h2>
+      <p class="note">Give a task. The agent runs Coot commands step by step and asks before it changes the model.</p></div></a>
+    <a href="/wiring"><div class="card"><h2>Wiring</h2>
+      <p class="note">Choose which model powers each panel: Ollama, Claude Code, or a hosted API.</p></div></a>
+  </div>
+  <div class="card"><h2>Loaded molecules</h2><div id="molecules" class="note">checking...</div></div>
+</div></main>
+<script src="/static/common.js"></script>
+<script src="/static/index.js"></script>
+</body></html>

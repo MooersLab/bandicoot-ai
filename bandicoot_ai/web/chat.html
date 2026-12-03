@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot - Bandicoot AI</title>
+<link rel="stylesheet" href="/static/common.css">
+</head>
+<body>
+<header>
+  <h1>Bandicoot AI</h1>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/chat" class="here">Chatbot</a>
+    <a href="/agent">Agent</a>
+    <a href="/wiring">Wiring</a>
+  </nav>
+  <span class="status"></span>
+</header>
+<main><div class="wrap" id="log">
+  <div class="msg info">Ask a question. The current list of molecules is sent with each message when the box below is ticked.</div>
+</div></main>
+<footer>
+<div class="wrap">
+  <div class="attach">
+    <div id="tray" class="tray"></div>
+    <div class="row">
+      <button id="attach" class="small" type="button">Attach image</button>
+      <button id="snapshot" class="small" type="button">Snapshot of Bandicoot view</button>
+      <span class="note">or paste a screenshot into the message box</span>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <textarea id="input" rows="2" placeholder="Message the chatbot (Enter sends, Shift-Enter adds a line)"></textarea>
+  <div>
+    <label class="check"><input type="checkbox" id="state" checked> send Bandicoot state</label>
+    <div class="row"><button id="send" class="primary">Send</button><button id="clear">New chat</button></div>
+  </div>
+</div></footer>
+<script src="/static/common.js"></script>
+<script src="/static/chat.js"></script>
+</body></html>

@@ -1,0 +1,32 @@
+diff --git a/src/wxUI/main/calculate-menu.cc b/src/wxUI/main/calculate-menu.cc
+index f12541d..13ce4d2 100644
+--- a/src/wxUI/main/calculate-menu.cc
++++ b/src/wxUI/main/calculate-menu.cc
+@@ -623,6 +623,10 @@ const std::map<std::string, std::function<void(wxWindow *)>> &calculate_actions(
+       { "on_pandda_inspect1_activate",          [](wxWindow *p) { show_pandda_inspect(p); } },
+       { "on_fit_loop_by_database_search1_activate", show_fit_loop_by_database },
+       { "on_ligand_builder1_activate",          [](wxWindow *) { bandicoot_lidia_start(); } },
++      // AI panels (python/bandicoot_ai): each opens a page in the web browser
++      { "bandicoot_ai_chat_activate",           [](wxWindow *) { bandicoot_core_run_python("open_ai_chat()"); } },
++      { "bandicoot_ai_agent_activate",          [](wxWindow *) { bandicoot_core_run_python("open_ai_agent()"); } },
++      { "bandicoot_ai_wiring_activate",         [](wxWindow *) { bandicoot_core_run_python("open_ai_wiring()"); } },
+    };
+    return actions;
+ }
+diff --git a/src/wxUI/main/main-menu.cc b/src/wxUI/main/main-menu.cc
+index 64405d9..e4ddbdb 100644
+--- a/src/wxUI/main/main-menu.cc
++++ b/src/wxUI/main/main-menu.cc
+@@ -319,6 +319,12 @@ const std::vector<MenuEntry> entries = {
+          }),
+          item("Updating Maps...", "on_calculate_updating_maps1_activate"),
+          item("PanDDA Inspect...", "on_pandda_inspect1_activate"),
++         separator(),
++         submenu("AI Assistant", {
++            item("Chatbot...", "bandicoot_ai_chat_activate"),
++            item("Agent...", "bandicoot_ai_agent_activate"),
++            item("Model Wiring...", "bandicoot_ai_wiring_activate"),
++         }),
+       }),
+       submenu("Modelling", {
+          item("Add Hydrogen Atoms", "BMOD_ADD_HYDROGENS"),

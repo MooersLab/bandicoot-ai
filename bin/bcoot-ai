@@ -1,0 +1,30 @@
+#!/bin/bash
+# bcoot-ai -- start Bandicoot with the AI panels server and Emacs bridge on.
+#
+# Usage: bcoot-ai [--no-browser] [the usual bcoot arguments]
+#
+# The home page of the panels opens in the default web browser unless
+# --no-browser is given (Emacs uses that flag).
+
+exe="$0"
+while [ -L "$exe" ]; do
+    target="$(readlink "$exe")"
+    case "$target" in
+        /*) exe="$target" ;;
+        *)  exe="$(dirname "$exe")/$target" ;;
+    esac
+done
+bindir="$(cd "$(dirname "$exe")" && pwd)"
+
+BANDICOOT_AI=1
+BANDICOOT_AI_OPEN=${BANDICOOT_AI_OPEN:-1}
+args=()
+for arg in "$@"; do
+    if [ "$arg" = "--no-browser" ]; then
+        BANDICOOT_AI_OPEN=0
+    else
+        args+=("$arg")
+    fi
+done
+export BANDICOOT_AI BANDICOOT_AI_OPEN
+exec "$bindir/coot" "${args[@]}"
